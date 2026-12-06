@@ -23,3 +23,4 @@ php/nbproject/
 
 # Ignore Vim undo history
 *.un~
+venv/
