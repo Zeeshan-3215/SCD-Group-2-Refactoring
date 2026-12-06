@@ -24,3 +24,4 @@ php/nbproject/
 # Ignore Vim undo history
 *.un~
 venv/
+__pycache__/
