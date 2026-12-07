@@ -2,20 +2,19 @@ from TripDAO import TripDAO
 from UserSession import UserSession
 from UserNotLoggedInException import UserNotLoggedInException
 
+
 class TripService:
-  def getTripsByUser(self, user):
-    logged_user = UserSession.getInstance().getLoggedUser()
-    isFriend = False
-    tripList = []
-    if logged_user:
+
+    def get_trips_by_user(self, user):
+        logged_user = UserSession.get_instance().get_logged_user()
+        if not logged_user:
+            raise UserNotLoggedInException()
+        if not self._is_friend_of(user, logged_user):
+            return []
+        return TripDAO.find_trips_by_user(user)
+
+    def _is_friend_of(self, user, other):
       for friend in user.getFriends():
-        if friend is logged_user:
-          isFriend = True
-          break;
-      if isFriend:
-        tripList = TripDAO.findTripsByUser(user)
-      return tripList
-    else:
-      raise UserNotLoggedInException()
-
-
+        if friend == other:
+            return True
+      return False

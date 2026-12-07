@@ -4,11 +4,11 @@ import unittest
 from unittest.mock import patch
 
 # ---------------- NAMES: edit these to match your files ----------------
-GET_TRIPS = "getTripsByUser"        # TripService method        (or get_trips_by_user)
-ADD_FRIEND = "addFriend"            # User method               (or add_friend)
-GET_INSTANCE = "getInstance"        # UserSession static method (or get_instance)
-GET_LOGGED_USER = "getLoggedUser"   # UserSession method        (or get_logged_user)
-FIND_TRIPS = "findTripsByUser"      # TripDAO static method     (or find_trips_by_user)
+GET_TRIPS = "get_trips_by_user"
+ADD_FRIEND = "addFriend"                 # real User method, keep as is if the test already worked for it
+GET_INSTANCE = "get_instance"
+GET_LOGGED_USER = "get_logged_user"
+FIND_TRIPS = "find_trips_by_user"      # TripDAO static method     (or find_trips_by_user)
 # -----------------------------------------------------------------------
 
 # the kata uses plain imports, so put its folder on the Python path
