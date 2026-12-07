@@ -17,3 +17,6 @@ class User:
   
   def getTrips(self):
     return self.trips
+  
+  def is_friend_with(self, other):
+    return other in self.getFriends()
