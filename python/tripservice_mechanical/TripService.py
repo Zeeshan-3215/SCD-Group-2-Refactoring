@@ -3,12 +3,24 @@ from UserSession import UserSession
 from UserNotLoggedInException import UserNotLoggedInException
 
 
-class TripService:
+class TripService(object):
+
+    def __init__(self, user_session=None, trip_dao=None):
+        self._user_session = user_session
+        self._trip_dao = trip_dao
 
     def get_trips_by_user(self, user):
-      logged_user = UserSession.get_instance().get_logged_user()
-      if not logged_user:
-        raise UserNotLoggedInException()
-      if not user.is_friend_with(logged_user):
-        return []
-      return TripDAO.find_trips_by_user(user)
+        logged_user = self._current_user()
+        if not logged_user:
+            raise UserNotLoggedInException()
+        if not user.is_friend_with(logged_user):
+            return []
+        return self._trips_of(user)
+
+    def _current_user(self):
+        session = self._user_session or UserSession.get_instance()
+        return session.get_logged_user()
+
+    def _trips_of(self, user):
+        dao = self._trip_dao or TripDAO
+        return dao.find_trips_by_user(user)
