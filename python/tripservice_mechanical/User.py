@@ -1,21 +1,22 @@
-
 from Trip import Trip;
 
 class User:
   
   def __init__(self):
     self.trips = []
-    self.friend = []
+    self.friends = []
   
   def getFriends(self):
     return self.friends
   
   def addFriend(self, user):
-    self.friends.add(user)
+    self.friends.append(user)
 
   def addTrip(self, trip):
-    self.trips.add(trip)
+    self.trips.append(trip)
   
-  def trips(self):
+  def getTrips(self):
     return self.trips
-
+  
+  def is_friend_with(self, other):
+    return other in self.getFriends()
