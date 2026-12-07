@@ -10,12 +10,12 @@ class TripService(object):
         self._trip_dao = trip_dao
 
     def get_trips_by_user(self, user):
-        logged_user = self._current_user()
-        if not logged_user:
-            raise UserNotLoggedInException()
-        if not user.is_friend_with(logged_user):
-            return []
-        return self._trips_of(user)
+      viewer = self._current_user()
+      if not viewer:
+        raise UserNotLoggedInException()
+      if not user.is_friend_with(viewer):
+        return []
+      return self._trips_of(user)
 
     def _current_user(self):
         session = self._user_session or UserSession.get_instance()
