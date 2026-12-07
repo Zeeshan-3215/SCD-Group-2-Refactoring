@@ -14,9 +14,7 @@ class TripService:
         return TripDAO.find_trips_by_user(user)
 
     def _is_friend_of(self, user, other):
-        is_friend = False
-        for friend in user.getFriends():
-            if friend == other:
-                is_friend = True
-                break
-        return is_friend
+      for friend in user.getFriends():
+        if friend == other:
+            return True
+      return False
